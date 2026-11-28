@@ -37,16 +37,16 @@ class PricingController extends Controller
         ## Install
 
         ```
-        composer require "firstlightui/nativephp:^1.1.1"
+        composer require "firstlightui/nativephp:^1.2.0"
         ```
 
-        Requires NativePHP Mobile ^4.8 and Mobile UI ^0.10.
+        Requires NativePHP Mobile ^4.9 and Mobile UI ^0.11.
         Build your screens with `FirstlightUI\NativeComponent` and use Firstlight
         controls in Blade.
 
         ## Status
 
-        Firstlight UI 1.1.1 is the current stable release, with the 1.1 device pass covering physical iOS and Android devices.
+        Firstlight UI 1.2.0 is the current stable release, with the 1.1 device pass covering physical iOS and Android devices.
         Some device checks remain manual; spoken screen-reader output and
         long-running performance tests are not fully recorded.
 

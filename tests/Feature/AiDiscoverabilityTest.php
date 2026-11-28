@@ -192,8 +192,8 @@ it('answers the comparison question directly and marks it up as an FAQ', functio
         ->toContain('stable public value')
         ->toContain('ValidatesFields')
         ->and($questions->firstWhere('name', 'What do I need to install Firstlight UI?')['acceptedAnswer']['text'])
-        ->toContain('NativePHP Mobile ^4.8')
-        ->toContain('Mobile UI ^0.10')
+        ->toContain('NativePHP Mobile ^4.9')
+        ->toContain('Mobile UI ^0.11')
         ->toContain('FirstlightUI\\NativeComponent')
         ->and($questions->pluck('name'))->toContain('Does Firstlight UI replace NativePHP Mobile UI?')
         ->and($questions->pluck('name'))->toContain('Is Firstlight UI free?')
@@ -223,7 +223,7 @@ it('states the stable release and its device-testing limits on public adoption p
     $body = $this->get(route($route))->assertSuccessful()->getContent();
 
     expect(strtolower($body))
-        ->toContain('1.1.1 is the current stable release', '1.1 device pass', 'physical ios and android devices', 'long-running performance tests', 'some device checks remain manual')
+        ->toContain('1.2.0 is the current stable release', '1.1 device pass', 'physical ios and android devices', 'long-running performance tests', 'some device checks remain manual')
         ->not->toContain('release candidate', '1.1.0-beta', '^1.1@beta', 'mobile ^4.7', 'mobile ui ^0.9')
         ->not->toContain('unpatched', 'binary patch', 'streaming', 'response revisions');
 })->with(['home', 'comparison', 'pricing']);
@@ -239,7 +239,7 @@ it('publishes machine-readable pricing that says the package is free', function 
         ->toContain('# Pricing — Firstlight UI')
         ->toContain('Price: $0')
         ->toContain('Licence: MIT')
-        ->toContain('composer require "firstlightui/nativephp:^1.1.1"')
+        ->toContain('composer require "firstlightui/nativephp:^1.2.0"')
         ->toContain(route('comparison'))
         ->not->toContain('contact sales');
 });
