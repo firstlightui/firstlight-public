@@ -252,7 +252,7 @@ PHP,
                 'path' => 'how-to/add-chat',
             ],
             'github' => 'https://github.com/firstlightui/chat',
-            'packagist' => null,
+            'packagist' => 'https://packagist.org/packages/firstlightui/chat',
         ],
     ],
 ];
