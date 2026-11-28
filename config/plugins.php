@@ -202,9 +202,9 @@ PHP,
             'slug' => 'app-shortcuts',
             'name' => 'App Shortcuts',
             'package' => 'firstlightui/app-shortcuts',
-            'status' => 'coming_soon',
+            'status' => 'available',
             'summary' => 'Open screens or run PHP from Siri, Spotlight, the Shortcuts app and the app icon’s long-press menu, even when the app is closed.',
-            'description' => 'App Shortcuts lets people reach your app from outside it. You declare shortcuts once in a config file: some open a named route, others run a PHP action without opening the app, and Siri or Android says what PHP replied. It is in alpha while the NativePHP changes it relies on are released.',
+            'description' => 'App Shortcuts lets people reach your app from outside it. You declare shortcuts once in a config file: some open a named route, others run a PHP action without opening the app, and Siri or Android says what PHP replied.',
             'features' => [
                 ['Declared in config', 'Each shortcut has a stable id, a title, an icon and either a route to open or an action to run.'],
                 ['Siri phrases on iOS', 'Up to 10 shortcuts with spoken phrases work in Siri with no setup by the user, and every shortcut appears in Spotlight and the Shortcuts app.'],
@@ -217,12 +217,39 @@ PHP,
                 ['Voice', 'Siri, with phrases', 'None yet'],
                 ['App icon menu', 'Up to 4 shortcuts', 'Up to 4 shortcuts, pinnable to the home screen'],
             ],
+            'screenshots' => [
+                ['src' => 'images/plugins/app-shortcuts/ios-menu-light.png', 'alt' => 'The app icon’s long-press menu: Try haptics, Add a quick post, Open the vault and New post'],
+                ['src' => 'images/plugins/app-shortcuts/ios-reply-light.png', 'alt' => 'Spotlight after running Add a quick post with the app closed: “Added a quick post. That’s 3 so far.” and a Done button'],
+            ],
+            'requirements' => 'Requires PHP 8.4 or later, NativePHP Mobile ^4.9, iOS 18 or later and Android 8 (API 26) or later. Register the plugin, since it adds native code.',
+            'install' => [
+                'composer require firstlightui/app-shortcuts',
+                'php artisan native:plugin:register firstlightui/app-shortcuts',
+                'php artisan vendor:publish --tag=app-shortcuts-config',
+            ],
+            'usage' => [
+                'file' => 'config/app-shortcuts.php',
+                'code' => <<<'PHP'
+'shortcuts' => [
+    'new-post' => [
+        'title' => 'New post',
+        'route' => 'posts.create',
+        'icon' => 'square.and.pencil',
+        'phrases' => ['New post in ${applicationName}'],
+    ],
+    'log-water' => [
+        'title' => 'Log a glass of water',
+        'action' => App\Actions\LogWater::class, // returns the reply
+    ],
+],
+PHP,
+            ],
             'docs' => [
                 'label' => 'Add Siri and app icon shortcuts',
                 'path' => 'how-to/add-app-shortcuts',
             ],
             'github' => 'https://github.com/firstlightui/app-shortcuts',
-            'packagist' => null,
+            'packagist' => 'https://packagist.org/packages/firstlightui/app-shortcuts',
         ],
         [
             'slug' => 'chat',
