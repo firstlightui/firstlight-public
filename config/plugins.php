@@ -154,7 +154,7 @@ PHP,
             'slug' => 'custom-tabs',
             'name' => 'Custom Tabs',
             'package' => 'firstlightui/custom-tabs',
-            'status' => 'coming_soon',
+            'status' => 'available',
             'summary' => 'Let people choose and reorder your app’s tabs, within the tabs, locks and limits you declare, with a More screen for the rest.',
             'description' => 'Custom Tabs lets the people using your app arrange its tab bar. You declare the tabs once in PHP, lock the ones that must stay put and set how many fit. People drag tabs between the bar and More in a native editor, and their choice is in the bar from the first frame at launch.',
             'features' => [
@@ -174,12 +174,29 @@ PHP,
                 ['src' => 'images/plugins/custom-tabs/ios-editor-light.png', 'alt' => 'The Edit tabs screen: Home locked, Inbox, Calendar and Reports in the tab bar, People and Files in More'],
                 ['src' => 'images/plugins/custom-tabs/ios-more-light.png', 'alt' => 'The More screen listing People and Files, with an Edit button'],
             ],
+            'requirements' => 'Requires PHP 8.4 or later, Firstlight ^1.2 and NativePHP Mobile ^4.9. PHP only: no native code to register or rebuild beyond Firstlight’s own.',
+            'install' => [
+                'composer require firstlightui/custom-tabs',
+            ],
+            'usage' => [
+                'file' => 'AppServiceProvider.php',
+                'code' => <<<'PHP'
+CustomTabs::define('main', fn (TabSet $tabs) => $tabs
+    ->tab('home', Tab::link('Home', '/'))->locked()
+    ->tab('inbox', Tab::link('Inbox', '/inbox'))
+    ->tab('files', Tab::link('Files', '/files'))->inMoreByDefault()
+    ->more(Tab::link('More', '/more')));
+
+// In your layout: return CustomTabs::bar('main');
+// routes/mobile.php: Route::customTabs('main', TabsLayout::class);
+PHP,
+            ],
             'docs' => [
                 'label' => 'Let people customise their tabs',
                 'path' => 'how-to/let-people-customise-tabs',
             ],
             'github' => 'https://github.com/firstlightui/custom-tabs',
-            'packagist' => null,
+            'packagist' => 'https://packagist.org/packages/firstlightui/custom-tabs',
         ],
         [
             'slug' => 'app-shortcuts',

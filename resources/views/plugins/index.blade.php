@@ -117,6 +117,7 @@
                         </div>
                         <figcaption class="text-sm text-(--site-muted)">
                             {{ match (true) {
+                                ! empty($plugin['screenshots']) && $plugin['status'] === 'available' => 'Screenshots from the Firstlight Showcase on iOS.',
                                 ! empty($plugin['screenshots']) => 'Screenshots from the Firstlight Showcase on iOS, taken while '.$plugin['name'].' is in development.',
                                 $plugin['slug'] === 'app-guard' => 'Illustration, not a screenshot. Your app draws its own lock screen.',
                                 $plugin['status'] === 'available' => 'Illustration, not a screenshot.',
