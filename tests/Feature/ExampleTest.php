@@ -178,7 +178,9 @@ test('the plugins page offers install steps only for available plugins', functio
         ->assertSee('href="https://packagist.org/packages/firstlightui/custom-tabs"', escape: false)
         ->assertSee('href="https://packagist.org/packages/firstlightui/app-shortcuts"', escape: false)
         ->assertSee('images/plugins/app-shortcuts/ios-menu-light.png', escape: false)
-        ->assertSeeText('Coming soon')
+        ->assertSee('href="https://packagist.org/packages/firstlightui/chat"', escape: false)
+        ->assertSee('images/plugins/widgets/ios-home-light.webp', escape: false)
+        ->assertSee('Screenshots from the Firstlight Showcase on iOS and Android')
         ->assertSee('images/plugins/custom-tabs/ios-editor-light.png', escape: false)
         ->assertSee('Screenshots from the Firstlight Showcase on iOS');
 });

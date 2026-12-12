@@ -255,9 +255,9 @@ PHP,
             'slug' => 'chat',
             'name' => 'Chat',
             'package' => 'firstlightui/chat',
-            'status' => 'coming_soon',
+            'status' => 'available',
             'summary' => 'Native one-to-one and group chat on your own Laravel backend, with an offline outbox, receipts, typing, photos and files.',
-            'description' => 'Chat gives your app a conversation list and conversation screens built on Firstlight’s Chat and Chat Composer controls. A companion package adds the server side to your Laravel backend, and push goes through the provider you already use. It is in beta.',
+            'description' => 'Chat gives your app a conversation list and conversation screens built on Firstlight’s Chat and Chat Composer controls. A companion package adds the server side to your Laravel backend, and push goes through the provider you already use.',
             'features' => [
                 ['Works offline', 'Screens read a cache on the phone, so they open at once. Messages sent offline wait in an outbox and go out in order.'],
                 ['Receipts and typing', 'Sent, delivered and read, with “Read by Sam and 2 others” in groups, and typing shown as it happens.'],
@@ -274,12 +274,177 @@ PHP,
                 ['src' => 'images/plugins/chat/ios-conversation-light.png', 'alt' => 'A group conversation: messages from Priya and Jo, a photo of a waterfall marked Read by Priya Shah and Jo Park, and the message field'],
                 ['src' => 'images/plugins/chat/ios-composer-light.png', 'alt' => 'The same conversation with the keyboard open, a reply from Priya just below the last message sent'],
             ],
+            'requirements' => 'Requires PHP 8.4 or later, Firstlight ^1.3, NativePHP Mobile ^4.9, iOS 18 or later and Android 8 (API 26) or later. The backend needs Laravel 13 and firstlightui/chat-server; real-time updates need nativephp/mobile-vibe.',
+            'install' => [
+                'composer require firstlightui/chat',
+                'php artisan native:plugin:register firstlightui/chat',
+            ],
+            'usage' => [
+                'file' => 'AppServiceProvider.php',
+                'code' => <<<'PHP'
+use FirstlightUI\Chat\Facades\Chat;
+
+// CHAT_SERVER_URL points at your backend running firstlightui/chat-server.
+Chat::authenticateUsing(fn () => SecureStorage::get('api_token'));
+Chat::identifyUsing(fn () => SecureStorage::get('user_id'));
+
+// On sign-out
+Chat::forget();
+PHP,
+            ],
             'docs' => [
                 'label' => 'Add chat to your app',
                 'path' => 'how-to/add-chat',
             ],
             'github' => 'https://github.com/firstlightui/chat',
             'packagist' => 'https://packagist.org/packages/firstlightui/chat',
+        ],
+        [
+            'slug' => 'live-activities',
+            'name' => 'Live Activities',
+            'package' => 'firstlightui/live-activities',
+            'status' => 'available',
+            'summary' => 'Live progress on the lock screen while the app is closed: Live Activities on iOS and Live Updates on Android, with a countdown, private text for a locked phone and buttons that run PHP.',
+            'description' => 'Live Activities puts something that is happening right now on the lock screen, such as a place in a queue or a delivery on its way. You start, update and end it from PHP. The system keeps the countdown running with the app closed, and a button runs your PHP in the background without opening the app.',
+            'features' => [
+                ['Defined once in PHP', 'A title, subtitle, progress, countdown, icon, colour, tap link and up to two buttons, drawn natively on both platforms.'],
+                ['Private on a locked phone', 'private() sets the text a locked phone shows instead, so names stay off the lock screen.'],
+                ['Buttons that run PHP', 'A button runs an invokable class in the background with the app closed, and queues the press for the next launch when PHP can’t start.'],
+                ['Server updates', 'An APNs sender for iOS and Firebase data messages for Android update or end an activity from your backend.'],
+            ],
+            'platforms' => [
+                ['Where it shows', 'The Lock Screen and the Dynamic Island', 'A Live Update: the lock screen, the shade and a status bar chip'],
+                ['Progress', 'A progress bar and a countdown the system keeps running', 'ProgressStyle on Android 16 and later, and a countdown'],
+                ['While locked', 'The private text, where iOS hides sensitive content', 'Only the private text, locked or unlocked'],
+            ],
+            'screenshots' => [
+                ['src' => 'images/plugins/live-activities/ios-lock-light.webp', 'alt' => 'The iPhone Lock Screen with a Live Activity: 2 ahead of you, Dr Lee, a countdown to 18:46 and a Late noted button'],
+                ['src' => 'images/plugins/live-activities/android-lock-light.webp', 'alt' => 'An Android lock screen with a Live Update reading Appointment today, with a Running late button'],
+            ],
+            'caption' => 'Screenshots from the Firstlight Showcase on iOS and Android.',
+            'requirements' => 'Requires PHP 8.4 or later, NativePHP Mobile ^4.9, iOS 18 or later and Android 8 (API 26) or later. Signed iOS builds need an App Store profile for the extension and an export that keeps its entitlements; the guide shows how.',
+            'install' => [
+                'composer require firstlightui/live-activities',
+                'php artisan native:plugin:register firstlightui/live-activities',
+                'php artisan vendor:publish --tag=live-activities-config',
+            ],
+            'usage' => [
+                'file' => 'WaitingRoomScreen.php',
+                'code' => <<<'PHP'
+$activity = LiveActivities::start('waiting-room', Content::make()
+    ->title('3 ahead of you')
+    ->subtitle('Dr Lee')
+    ->private(lockedTitle: 'Appointment today', lockedSubtitle: 'Tap to open')
+    ->countdown(now()->addMinutes(15))
+    ->link('/visit')
+    ->button('Running late', action: 'visits.late', unlock: true));
+
+LiveActivities::end($activity->id);
+PHP,
+            ],
+            'docs' => [
+                'label' => 'Add Live Activities',
+                'path' => 'how-to/add-live-activities',
+            ],
+            'github' => 'https://github.com/firstlightui/live-activities',
+            'packagist' => 'https://packagist.org/packages/firstlightui/live-activities',
+        ],
+        [
+            'slug' => 'quick-controls',
+            'name' => 'Quick Controls',
+            'package' => 'firstlightui/quick-controls',
+            'status' => 'available',
+            'summary' => 'Toggles and buttons in Control Center on iOS and Quick Settings on Android that run PHP while the app is closed.',
+            'description' => 'Quick Controls puts your app’s most common actions one swipe away. You declare each control in a config file and point it at an invokable class. A press runs your PHP in the background without opening the app, and the control shows the state and status line PHP returns.',
+            'features' => [
+                ['Declared in config', 'Toggles and buttons with a title, icon and status line, up to five.'],
+                ['Runs PHP when closed', 'A press runs your class in the background and queues for the next launch when PHP can’t start, with the time it was pressed.'],
+                ['Unlock first', 'unlock asks for the passcode before a sensitive control runs on a locked phone.'],
+                ['Set from anywhere', 'QuickControls::set() changes what a control shows from the app, and Firebase data messages change it from your server.'],
+            ],
+            'platforms' => [
+                ['Where it shows', 'Control Center, and the Lock Screen or Action button if people put it there', 'Quick Settings tiles'],
+                ['On a locked phone', 'Asks for the passcode when unlock is set', 'Unlocks first when unlock is set'],
+                ['State', 'Shared with the app through an App Group', 'Kept by the tile service'],
+            ],
+            'screenshots' => [
+                ['src' => 'images/plugins/quick-controls/ios-control-center-light.webp', 'alt' => 'iOS Control Center with a Clinic open toggle reading Taking patients and a Start visit button reading Started 13:06'],
+                ['src' => 'images/plugins/quick-controls/ios-closed-light.webp', 'alt' => 'The same controls with Clinic open switched off, reading Closed'],
+            ],
+            'requirements' => 'Requires PHP 8.4 or later, NativePHP Mobile ^4.9, iOS 18 or later and Android 8 (API 26) or later. Signed iOS builds need an App Store profile for the extension and an export that keeps its entitlements; the guide shows how.',
+            'install' => [
+                'composer require firstlightui/quick-controls',
+                'php artisan native:plugin:register firstlightui/quick-controls',
+                'php artisan vendor:publish --tag=quick-controls-config',
+            ],
+            'usage' => [
+                'file' => 'config/quick-controls.php',
+                'code' => <<<'PHP'
+'controls' => [
+    'clinic.open' => [
+        'type' => 'toggle',
+        'title' => 'Clinic open',
+        'action' => App\Actions\ToggleClinic::class, // returns a ControlState
+        'icon' => 'door.left.hand.open',
+        'unlock' => true,
+    ],
+],
+PHP,
+            ],
+            'docs' => [
+                'label' => 'Add Control Center controls and Quick Settings tiles',
+                'path' => 'how-to/add-quick-controls',
+            ],
+            'github' => 'https://github.com/firstlightui/quick-controls',
+            'packagist' => 'https://packagist.org/packages/firstlightui/quick-controls',
+        ],
+        [
+            'slug' => 'widgets',
+            'name' => 'Widgets',
+            'package' => 'firstlightui/widgets',
+            'status' => 'available',
+            'summary' => 'Home Screen and Lock Screen widgets filled from PHP, with buttons that run PHP while the app is closed.',
+            'description' => 'Widgets shows your app’s data on the home screen, and on the iPhone Lock Screen. You fill each widget from PHP with one call, and both platforms draw it from the same template: a value, rows, a countdown, progress and up to two buttons. For a layout of your own, a paid widget plugin or your own native code is the better fit.',
+            'features' => [
+                ['Filled from PHP', 'Widgets::set() with a title, value, subtitle, up to three rows, progress, a countdown, an icon, a colour and a link.'],
+                ['Buttons that run PHP', 'Up to two buttons run an invokable class in the background with the app closed, and queue for the next launch when PHP can’t start.'],
+                ['Private on a locked iPhone', 'private() sets the text iOS shows where it hides sensitive widget content.'],
+                ['Server updates', 'Firebase data messages change a widget’s content from your backend.'],
+            ],
+            'platforms' => [
+                ['Where it shows', 'Home Screen in small and medium, and the Lock Screen', 'Home screen only'],
+                ['Look', 'The system widget style, light and dark', 'Material You colours on Android 12 and later'],
+                ['Updates', 'When PHP sets it, within the system’s refresh budget', 'When PHP sets it'],
+            ],
+            'screenshots' => [
+                ['src' => 'images/plugins/widgets/ios-home-light.webp', 'alt' => 'The iPhone Home Screen with medium and small Today widgets: 10:30 · Ana Ruiz, a countdown, 2 waiting · Dr Lee and a Running late button'],
+                ['src' => 'images/plugins/widgets/ios-lock-light.webp', 'alt' => 'The iPhone Lock Screen with the Today widget under the clock'],
+            ],
+            'requirements' => 'Requires PHP 8.4 or later, NativePHP Mobile ^4.9, iOS 18 or later and Android 8 (API 26) or later. Signed iOS builds need an App Store profile for the extension and an export that keeps its entitlements; the guide shows how.',
+            'install' => [
+                'composer require firstlightui/widgets',
+                'php artisan native:plugin:register firstlightui/widgets',
+                'php artisan vendor:publish --tag=widgets-config',
+            ],
+            'usage' => [
+                'file' => 'TodayScreen.php',
+                'code' => <<<'PHP'
+Widgets::set('clinic.today', WidgetContent::make('Today')
+    ->value('10:30 · Ana Ruiz')
+    ->subtitle('2 waiting · Dr Lee')
+    ->row('Ben Cho', '11:00')
+    ->private('Appointment today', 'Unlock to see who')
+    ->countdown(now()->addMinutes(25))
+    ->link('/today')
+    ->button('clinic.running-late', 'Running late'));
+PHP,
+            ],
+            'docs' => [
+                'label' => 'Add home and lock screen widgets',
+                'path' => 'how-to/add-widgets',
+            ],
+            'github' => 'https://github.com/firstlightui/widgets',
+            'packagist' => 'https://packagist.org/packages/firstlightui/widgets',
         ],
     ],
 ];
