@@ -1,6 +1,6 @@
 <?php
 
-$sourceRevision = '9e84ff248f98199db66c987dc265a1d2d4510eb4';
+$sourceRevision = '1ad6aaaf8d80b722e44adea6ba358c52e975ee2c';
 
 $nativeEvidence = static function (string $slug, string $title) use ($sourceRevision): array {
     $baseUrl = "https://raw.githubusercontent.com/firstlightui/nativephp/{$sourceRevision}/docs/screenshots/{$slug}";
@@ -323,7 +323,7 @@ return [
             'slug' => 'chip-bar',
             'title' => 'Chip Bar',
             'tag' => 'firstlight:chip-bar',
-            'availability' => 'Beta in 1.4.0-beta1',
+            'availability' => 'Beta in 1.4.0-beta2',
             'summary' => 'Put picker chips in one row that scrolls sideways and peeks once to show there are more, staying still under Reduce Motion.',
             'index_variant' => 'wide',
             'screenshots' => $nativeEvidence('chip-bar', 'Chip Bar'),
