@@ -1,6 +1,6 @@
 <?php
 
-$sourceRevision = 'ef8c64a68a3ef1a6205277c3db06f4d3e8c8bfef';
+$sourceRevision = '9e84ff248f98199db66c987dc265a1d2d4510eb4';
 
 $nativeEvidence = static function (string $slug, string $title) use ($sourceRevision): array {
     $baseUrl = "https://raw.githubusercontent.com/firstlightui/nativephp/{$sourceRevision}/docs/screenshots/{$slug}";
@@ -318,6 +318,15 @@ return [
             'summary' => 'Switch between sections of one object with native tabs, counts, and selection your component controls.',
             'index_variant' => 'medium',
             'screenshots' => $nativeEvidence('tabs', 'Tabs'),
+        ],
+        [
+            'slug' => 'chip-bar',
+            'title' => 'Chip Bar',
+            'tag' => 'firstlight:chip-bar',
+            'availability' => 'Beta in 1.4.0-beta1',
+            'summary' => 'Put picker chips in one row that scrolls sideways and peeks once to show there are more, staying still under Reduce Motion.',
+            'index_variant' => 'wide',
+            'screenshots' => $nativeEvidence('chip-bar', 'Chip Bar'),
         ],
         [
             'slug' => 'code-editor',
