@@ -120,7 +120,7 @@ PHP,
                 ['Queued audio', 'iOS file protection, readable after first unlock', 'Encrypted with a Keystore-backed key'],
                 ['Transfers', 'Background URLSession', 'WorkManager'],
             ],
-            'requirements' => 'Requires PHP 8.3 or later, NativePHP Mobile ^4.10.2, iOS 18.2 or later or Android 10 (API 29) or later. Rebuild the native app after registration.',
+            'requirements' => 'Requires PHP 8.3+, NativePHP Mobile ^4.10.2 and iOS 18.2+ or Android API 29+. Mobile defaults to API 33. For Android 10 to 12L, set NATIVEPHP_ANDROID_MIN_SDK=29 if all plugins support it. Rebuild after registration.',
             'install' => [
                 'composer require firstlightui/chunked-recorder',
                 'php artisan native:plugin:register firstlightui/chunked-recorder',
@@ -130,12 +130,10 @@ PHP,
                 'code' => <<<'PHP'
 use FirstlightUI\ChunkedRecorder\Facades\ChunkedRecorder as Recorder;
 
-// Start after consent. The server supplies the ID and upload grant.
-$url = "{$prefix}/{$id}/chunks/".'{n}';
-Recorder::start($id, $url, ['Authorization' => 'Bearer '.$grant]);
-
-// Read progress when the screen opens again.
+// When returning to a recording, read its saved progress.
 $progress = Recorder::status($id);
+$elapsed = intdiv($progress->elapsedMs, 1000);
+$pending = $progress->total - $progress->uploaded;
 PHP,
             ],
             'docs' => [
