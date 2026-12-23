@@ -133,7 +133,7 @@ use FirstlightUI\ChunkedRecorder\Facades\ChunkedRecorder as Recorder;
 // When returning to a recording, read its saved progress.
 $progress = Recorder::status($id);
 $elapsed = intdiv($progress->elapsedMs, 1000);
-$pending = $progress->total - $progress->uploaded;
+$unacknowledged = $progress->total - $progress->uploaded;
 PHP,
             ],
             'docs' => [
