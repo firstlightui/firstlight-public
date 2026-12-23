@@ -103,6 +103,49 @@ PHP,
             'packagist' => 'https://packagist.org/packages/firstlightui/local-ocr',
         ],
         [
+            'slug' => 'chunked-recorder',
+            'name' => 'Chunked Recorder',
+            'package' => 'firstlightui/chunked-recorder',
+            'status' => 'available',
+            'summary' => 'Upload playable audio while someone records. Show elapsed time, microphone level and upload progress, even as they move between screens.',
+            'description' => 'Chunked Recorder splits audio into five-second AAC files by default. Your server can play each file as it arrives. If the connection drops, the phone keeps the unsent files and retries in order.',
+            'features' => [
+                ['Capture', 'Choose a chunk length from one to sixty seconds. Pause or stop to save the last partial chunk.'],
+                ['Interruptions', 'Show why recording paused after a call or microphone change. Only resume when the user chooses to.'],
+                ['Uploads', 'Supply a direct HTTPS URL with no redirects and a short-lived grant for this recording. Each retry uses the same PUT address and audio.'],
+                ['Progress', 'Read the number of chunks saved and acknowledged for each recording, including after you reopen the app.'],
+            ],
+            'platforms' => [
+                ['Screen lock', 'Background audio session', 'Microphone foreground service with an ongoing notification'],
+                ['Queued audio', 'iOS file protection, readable after first unlock', 'Encrypted with a Keystore-backed key'],
+                ['Transfers', 'Background URLSession', 'WorkManager'],
+            ],
+            'requirements' => 'Requires PHP 8.3 or later, NativePHP Mobile ^4.10.2, iOS 18.2 or later or Android 10 (API 29) or later. Rebuild the native app after registration.',
+            'install' => [
+                'composer require firstlightui/chunked-recorder',
+                'php artisan native:plugin:register firstlightui/chunked-recorder',
+            ],
+            'usage' => [
+                'file' => 'VoiceNote.php',
+                'code' => <<<'PHP'
+use FirstlightUI\ChunkedRecorder\Facades\ChunkedRecorder as Recorder;
+
+// Start after consent. The server supplies the ID and upload grant.
+$url = "{$prefix}/{$id}/chunks/".'{n}';
+Recorder::start($id, $url, ['Authorization' => 'Bearer '.$grant]);
+
+// Read progress when the screen opens again.
+$progress = Recorder::status($id);
+PHP,
+            ],
+            'docs' => [
+                'label' => 'Record and upload audio',
+                'path' => 'how-to/record-and-upload-audio',
+            ],
+            'github' => 'https://github.com/firstlightui/chunked-recorder',
+            'packagist' => 'https://packagist.org/packages/firstlightui/chunked-recorder',
+        ],
+        [
             'slug' => 'local-ai',
             'name' => 'Local AI',
             'package' => 'firstlightui/local-ai',

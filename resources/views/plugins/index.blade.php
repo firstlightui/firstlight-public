@@ -25,8 +25,8 @@
 @endphp
 
 <x-layouts.app
-    title="Firstlight plugins — App Guard, Local OCR and Local AI for NativePHP"
-    description="NativePHP Mobile plugins from Firstlight: App Guard locks and covers your app, Local OCR scans documents and reads their text on the device, and Local AI generates text with the model on the phone. Free and MIT licensed."
+    title="Firstlight plugins for NativePHP Mobile"
+    description="Record and upload audio with Chunked Recorder, lock your app with App Guard, scan documents with Local OCR and generate text with Local AI. Free and MIT licensed."
     main-class="isolate overflow-hidden"
     :schema="$structuredData->plugins($plugins)"
 >
