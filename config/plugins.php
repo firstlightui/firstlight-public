@@ -3,9 +3,8 @@
 /*
  * NativePHP Mobile plugins Firstlight publishes alongside firstlightui/nativephp.
  *
- * A plugin is "available" once it has a stable release; until then it is "coming_soon" and the
- * site shows no install command for it. Never print version numbers here: they change with
- * every release and are approved separately.
+ * Available plugins show install commands. Label public betas explicitly and pin their
+ * install command so Composer doesn't select an older stable release. Omit stable versions.
  */
 
 return [
@@ -486,6 +485,56 @@ PHP,
             ],
             'github' => 'https://github.com/firstlightui/widgets',
             'packagist' => 'https://packagist.org/packages/firstlightui/widgets',
+        ],
+        [
+            'slug' => 'tailnet',
+            'name' => 'Tailnet',
+            'package' => 'firstlightui/tailnet',
+            'status' => 'available',
+            'status_label' => 'Beta',
+            'summary' => 'Connect your app to private servers over Tailscale on iOS and ARM64 Android without changing the phone’s VPN settings.',
+            'description' => 'Reach private servers from your mobile app without exposing them to the public internet. Choose which Laravel HTTP requests travel over your Tailscale network, from calls to an internal API to health checks on a staging server.',
+            'features' => [
+                ['No extra app', 'The node runs inside your app. You don’t need to install the Tailscale app or approve a device VPN.'],
+                ['Choose each request', 'Pass the local SOCKS5 proxy to Laravel’s HTTP client. The node resolves MagicDNS names, so you can use a server name instead of an IP address.'],
+                ['Join once', 'Supply a single-use auth key on first connection. The app keeps its own node identity until you sign out or clear its data.'],
+                ['Beta limits', 'The node runs with the app, without a background service. A live join and a private request on a phone still need verification.'],
+            ],
+            'platforms' => [
+                ['In-app node', 'TailscaleKit on iOS 18.1 or later', 'tsnet on ARM64 only, API 26 or higher'],
+                ['With Firstlight UI', 'iOS 18.2 or later', 'Android 10 (API 29) or later'],
+                ['Native build', 'Swift Package Manager downloads TailscaleKit', 'NativePHP downloads the prebuilt ARM64 library'],
+            ],
+            'caption' => 'Example request path. Tailnet supplies the connection, not a screen.',
+            'illustration_label' => 'A Laravel health check passes through the app’s Tailscale node to a private API server.',
+            'requirements' => 'Requires PHP ^8.4 and NativePHP Mobile ^4.6. The example needs cURL with SOCKS5 support. Rebuild after registration. Both platforms download prebuilt libraries from GitHub Releases and verify their SHA-256 checksums. No Go or extra NDK setup required.',
+            'install' => [
+                'composer require firstlightui/tailnet:1.0.0-beta2',
+                'php artisan native:plugin:register firstlightui/tailnet',
+            ],
+            'usage' => [
+                'file' => 'ServerScreen.php',
+                'code' => <<<'PHP'
+use FirstlightUI\Tailnet\Facades\Tailnet;
+use Illuminate\Support\Facades\Http;
+
+// In Refresh, after the node has started:
+$proxy = Tailnet::proxyUrl();
+if ($proxy === null) {
+    return;
+}
+
+$response = Http::withOptions(['proxy' => $proxy])
+    ->withoutRedirecting()
+    ->get('https://api.example.ts.net/health');
+PHP,
+            ],
+            'docs' => [
+                'label' => 'Reach a private API over Tailscale',
+                'path' => 'how-to/reach-a-private-api',
+            ],
+            'github' => 'https://github.com/firstlightui/tailnet',
+            'packagist' => 'https://packagist.org/packages/firstlightui/tailnet',
         ],
     ],
 ];

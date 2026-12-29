@@ -641,7 +641,7 @@ Haptics::error();</code></pre>
             <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach (config('plugins.plugins', []) as $plugin)
                     <a href="{{ route('plugins.index') }}#{{ $plugin['slug'] }}" class="{{ str_replace('bg-(--site-surface)', 'bg-(--site-canvas)', $card) }}" data-home-plugin="{{ $plugin['slug'] }}">
-                        <p class="{{ $cardEyebrow }}">{{ $plugin['status'] === 'available' ? 'Available' : 'Coming soon' }}</p>
+                        <p class="{{ $cardEyebrow }}">{{ $plugin['status_label'] ?? ($plugin['status'] === 'available' ? 'Available' : 'Coming soon') }}</p>
                         <p class="text-xl font-semibold text-(--site-heading)">{{ $plugin['name'] }}</p>
                         <p class="text-base text-pretty text-(--site-muted) sm:text-sm">{{ $plugin['summary'] }}</p>
                         <span class="{{ $cardLink }} mt-auto">{{ $plugin['status'] === 'available' ? 'See what it does' : 'See what’s coming' }} →</span>

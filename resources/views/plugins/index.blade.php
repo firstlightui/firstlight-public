@@ -45,7 +45,7 @@
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($plugins as $plugin)
                     <a href="#{{ $plugin['slug'] }}" class="{{ $card }}" data-plugin-card="{{ $plugin['slug'] }}">
-                        <p class="{{ $cardEyebrow }}">{{ $statusLabels[$plugin['status']] }}</p>
+                        <p class="{{ $cardEyebrow }}">{{ $plugin['status_label'] ?? $statusLabels[$plugin['status']] }}</p>
                         <p class="text-xl font-semibold text-(--site-heading)">{{ $plugin['name'] }}</p>
                         <p class="text-base text-pretty text-(--site-muted) sm:text-sm">{{ $plugin['summary'] }}</p>
                         <span class="{{ $cardLink }} mt-auto">{{ $plugin['status'] === 'available' ? 'See what it does' : 'See what’s coming' }} →</span>
@@ -70,7 +70,7 @@
                         <div class="flex flex-wrap items-center gap-3">
                             <p class="{{ $eyebrow }}">{{ $plugin['package'] }}</p>
                             @if ($plugin['status'] === 'available')
-                                <span class="rounded-full bg-dawn-100 px-3 py-1 text-sm font-medium text-dawn-800 dark:bg-dawn-900 dark:text-dawn-200">{{ $statusLabels['available'] }}</span>
+                                <span class="rounded-full bg-dawn-100 px-3 py-1 text-sm font-medium text-dawn-800 dark:bg-dawn-900 dark:text-dawn-200">{{ $plugin['status_label'] ?? $statusLabels['available'] }}</span>
                             @else
                                 <span class="rounded-full bg-(--site-recessed) px-3 py-1 text-sm font-medium text-(--site-muted) ring-1 ring-(--site-border)">{{ $statusLabels['coming_soon'] }}</span>
                             @endif
@@ -101,7 +101,7 @@
 
                 <div class="flex min-w-0 flex-col gap-5">
                     <figure class="flex flex-col gap-3">
-                        <div class="relative overflow-hidden rounded-[min(4vw,var(--radius-panel))] p-4 ring-1 ring-(--site-border) dawn-field sm:p-6 sm:pb-12" @if (empty($plugin['screenshots'])) role="img" aria-label="Illustration of {{ $plugin['name'] }} on iOS and Android" @endif>
+                        <div class="relative overflow-hidden rounded-[min(4vw,var(--radius-panel))] p-4 ring-1 ring-(--site-border) dawn-field sm:p-6 sm:pb-12" @if (empty($plugin['screenshots'])) role="img" aria-label="{{ $plugin['illustration_label'] ?? 'Illustration of '.$plugin['name'].' on iOS and Android' }}" @endif>
                             <div class="absolute inset-0 technical-grid opacity-45" aria-hidden="true"></div>
                             @if (! empty($plugin['screenshots']))
                                 <div class="relative grid grid-cols-3 gap-3 sm:gap-4">
