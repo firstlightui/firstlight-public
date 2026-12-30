@@ -148,26 +148,26 @@ PHP,
             'package' => 'firstlightui/local-speech',
             'status' => 'available',
             'status_label' => 'Beta',
-            'summary' => 'Turn a short spoken command into text on the phone. Show a live preview and act on the final words.',
-            'description' => 'Add a mic button to a search field or command screen. Local Speech uses the phone’s installed language models. If the phone can’t recognise speech locally, your app gets an error and can offer typing instead.',
+            'summary' => 'Turn speech into text on iOS and Android. Preview the words as someone speaks, without uploading audio.',
+            'description' => 'Local Speech transcribes audio from the microphone using the phone’s installed language models. Your app receives the text through PHP events. If local recognition is unavailable, you can offer typing instead.',
             'features' => [
                 ['Follow the phone’s language', 'Use the device preferences or request a specific locale such as en-AU. Speech never switches to a cloud recogniser.'],
                 ['Preview as people speak', 'Replace the preview with each partial result. Some phones only return the final text.'],
-                ['Finish a command', 'Stop listening with a second tap or let the recogniser finish. Match the session ID and confirm sensitive actions before running them.'],
+                ['Keep the final transcript', 'Stop listening with a second tap or let the recogniser finish. Each result carries a session ID so you can ignore late previews.'],
             ],
             'platforms' => [
                 ['Recognition', 'SpeechAnalyzer on iOS 26+, SFSpeechRecognizer on earlier versions', 'On-device SpeechRecognizer on Android 12+'],
                 ['Permissions', 'Microphone, plus speech recognition before iOS 26', 'Microphone'],
             ],
             'caption' => 'Example transcript. Your app decides when to use the final text.',
-            'illustration_label' => 'A partial transcript of “Turn on” becomes “Turn on the kitchen light”.',
+            'illustration_label' => 'A partial transcript of “The meeting” becomes “The meeting starts at nine.”',
             'requirements' => 'Requires PHP ^8.3, NativePHP Mobile ^4.10 and a local speech model. Use iOS 18.2+ with Xcode 26+ or Android API 31+ for recognition. Rebuild after registration.',
             'install' => [
                 'composer require firstlightui/local-speech:1.0.0-beta2',
                 'php artisan native:plugin:register firstlightui/local-speech',
             ],
             'usage' => [
-                'file' => 'CommandScreen.php',
+                'file' => 'TranscriptScreen.php',
                 'code' => <<<'PHP'
 use FirstlightUI\Speech\Facades\Speech;
 
