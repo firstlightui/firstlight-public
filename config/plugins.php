@@ -143,6 +143,50 @@ PHP,
             'packagist' => 'https://packagist.org/packages/firstlightui/chunked-recorder',
         ],
         [
+            'slug' => 'local-speech',
+            'name' => 'Local Speech',
+            'package' => 'firstlightui/local-speech',
+            'status' => 'available',
+            'status_label' => 'Beta',
+            'summary' => 'Turn a short spoken command into text on the phone. Show a live preview and act on the final words.',
+            'description' => 'Add a mic button to a search field or command screen. Local Speech uses the phone’s installed language models. If the phone can’t recognise speech locally, your app gets an error and can offer typing instead.',
+            'features' => [
+                ['Follow the phone’s language', 'Use the device preferences or request a specific locale such as en-AU. Speech never switches to a cloud recogniser.'],
+                ['Preview as people speak', 'Replace the preview with each partial result. Some phones only return the final text.'],
+                ['Finish a command', 'Stop listening with a second tap or let the recogniser finish. Match the session ID and confirm sensitive actions before running them.'],
+            ],
+            'platforms' => [
+                ['Recognition', 'SpeechAnalyzer on iOS 26+, SFSpeechRecognizer on earlier versions', 'On-device SpeechRecognizer on Android 12+'],
+                ['Permissions', 'Microphone, plus speech recognition before iOS 26', 'Microphone'],
+            ],
+            'caption' => 'Example transcript. Your app decides when to use the final text.',
+            'illustration_label' => 'A partial transcript of “Turn on” becomes “Turn on the kitchen light”.',
+            'requirements' => 'Requires PHP ^8.3, NativePHP Mobile ^4.10 and a local speech model. Use iOS 18.2+ with Xcode 26+ or Android API 31+ for recognition. Rebuild after registration.',
+            'install' => [
+                'composer require firstlightui/local-speech:1.0.0-beta2',
+                'php artisan native:plugin:register firstlightui/local-speech',
+            ],
+            'usage' => [
+                'file' => 'CommandScreen.php',
+                'code' => <<<'PHP'
+use FirstlightUI\Speech\Facades\Speech;
+
+// Inside the mic button handler:
+if ($this->speechId === null) {
+    $this->speechId = Speech::start();
+} else {
+    Speech::stop($this->speechId);
+}
+PHP,
+            ],
+            'docs' => [
+                'label' => 'Recognise speech on the device',
+                'path' => 'how-to/recognise-speech',
+            ],
+            'github' => 'https://github.com/firstlightui/local-speech',
+            'packagist' => 'https://packagist.org/packages/firstlightui/local-speech',
+        ],
+        [
             'slug' => 'local-ai',
             'name' => 'Local AI',
             'package' => 'firstlightui/local-ai',

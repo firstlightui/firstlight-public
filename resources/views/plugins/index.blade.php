@@ -26,7 +26,7 @@
 
 <x-layouts.app
     title="Firstlight plugins for NativePHP Mobile"
-    description="Record and upload audio with Chunked Recorder, lock your app with App Guard, scan documents with Local OCR and generate text with Local AI. Free and MIT licensed."
+    description="Recognise speech on the device, record and upload audio, lock your app, scan documents and generate text with Firstlight plugins for NativePHP Mobile."
     main-class="isolate overflow-hidden"
     :schema="$structuredData->plugins($plugins)"
 >
@@ -162,7 +162,7 @@
                     @if ($plugin['status'] === 'available')
                         <div class="min-w-0 rounded-(--radius-panel) bg-(--site-code) p-5 ring-1 ring-(--site-border) sm:p-6">
                             <p class="border-b border-white/10 pb-4 font-mono text-base text-(--site-code-muted) sm:text-sm">Terminal</p>
-                            <pre class="overflow-x-auto pt-5 font-mono text-base text-(--site-code-text) sm:text-sm"><code>{!! $terminal($plugin['install']) !!}</code></pre>
+                            <pre class="pt-5 font-mono text-base wrap-anywhere whitespace-pre-wrap text-(--site-code-text) sm:text-sm"><code>{!! $terminal($plugin['install']) !!}</code></pre>
                         </div>
 
                         <div class="min-w-0 rounded-(--radius-panel) bg-(--site-code) p-5 ring-1 ring-(--site-border) sm:p-6">
