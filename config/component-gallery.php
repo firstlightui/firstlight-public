@@ -56,7 +56,7 @@ return [
             'title' => 'Transient Feedback',
             'tag' => 'Feedback::success()',
             'availability' => 'Available',
-            'summary' => 'Publish brief app-level outcomes as queued native feedback that persists across normal screen navigation.',
+            'summary' => 'Show a native notice with an optional action. In 1.4.0-beta11, tap a corner indicator to read the message or undo a change.',
             'index_variant' => 'medium',
             'screenshots' => $nativeEvidence('transient-feedback', 'Transient Feedback'),
             'screenshot_positions' => [
